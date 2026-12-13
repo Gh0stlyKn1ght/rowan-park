@@ -1,0 +1,11 @@
+---
+layout: default
+---
+<section class="archive"><h1>{{ page.title }}</h1>
+{% case page.list %}
+{% when 'projects' %}{% assign entries = site.projects %}
+{% when 'journal' %}{% assign entries = site.journal | sort: 'date' | reverse %}
+{% when 'blog' %}{% assign entries = site.posts %}
+{% else %}{% assign entries = site.posts | concat: site.journal | sort: 'date' | reverse %}
+{% endcase %}
+{% for entry in entries %}{% if page.list == 'projects' %}{% include project.html %}{% else %}{% include row.html %}{% endif %}{% endfor %}</section>

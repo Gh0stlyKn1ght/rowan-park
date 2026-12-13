@@ -1,0 +1,15 @@
+title: Rowan Park
+tagline: learn.build.hack.repeat
+baseurl: ""
+permalink: /blog/:title/
+collections:
+  projects:
+    output: true
+    permalink: /projects/:name/
+  journal:
+    output: true
+    permalink: /journal/:name/
+defaults:
+  - scope: { path: "" }
+    values: { layout: article }
+exclude: [README.md, Gemfile, Gemfile.lock, screenshots, smoke.mjs, node_modules, vendor, "*.log"]

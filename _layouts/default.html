@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title | escape }} · {{ site.title | escape }}</title>
+<meta name="description" content="{{ page.summary | default: 'A student portfolio of robotics, web experiments and build notes.' | escape }}">
+<link rel="icon" href="{{ '/assets/mark.svg' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
+{% if page.studio %}<link rel="stylesheet" href="{{ '/assets/generated/studio.css' | relative_url }}">{% endif %}
+<script defer src="{{ '/assets/theme.js' | relative_url }}"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar">
+<a class="brand" href="{{ '/' | relative_url }}"><img src="{{ '/assets/mark.svg' | relative_url }}" width="37" height="37" alt="">{{ site.title | escape }}</a>
+<nav>{% for item in site.data.menu %}
+<a href="{{ item[1] | relative_url }}" {% if page.url == item[1] or item[1] != '/' and page.url contains item[1] %}aria-current="page"{% endif %}>{{ item[0] }}</a>
+{% endfor %}</nav>
+<div class="tools"><button id="theme" aria-label="Toggle light theme" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button>
+<a class="btn" href="{{ '/studio/' | relative_url }}"><b>&lt;/&gt;</b> Open IDE</a></div>
+</div></header>
+<main class="wrap" id="main">{{ content }}</main>
+<footer class="wrap"><span>{{ site.tagline }}</span><a href="{{ '/skills/' | relative_url }}">Skills</a><a href="{{ '/resume/' | relative_url }}">Résumé</a></footer>
+</body></html>

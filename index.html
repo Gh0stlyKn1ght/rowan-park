@@ -1,0 +1,18 @@
+---
+layout: default
+title: Home
+---
+<section class="hero">
+<div><div class="eyebrow"><i></i> Student developer</div>
+<h1>Hi, I’m <em>{{ site.title | split: ' ' | first | escape }}.</em></h1>
+<p>I build small robots and websites. This is where I share my projects, write tutorials and keep a journal of what breaks along the way.</p>
+<div class="actions"><a class="btn solid" href="{{ '/projects/' | relative_url }}">View projects <span>→</span></a><a class="btn" href="{{ '/journal/' | relative_url }}">Read journal</a></div></div>
+<img width="288" height="172" src="{{ '/assets/generated/ridge.png' | relative_url }}" alt="Pixel art of a cabin and radio tower above a mountain lake at sunset">
+</section>
+<div class="columns">
+<section><div class="heading"><h2>Latest writing</h2><a href="{{ '/writing/' | relative_url }}">View all →</a></div>
+{% assign entries = site.posts | concat: site.journal | sort: 'date' | reverse %}
+{% for entry in entries limit:4 %}{% include row.html %}{% endfor %}</section>
+<section><div class="heading"><h2>Featured projects</h2><a href="{{ '/projects/' | relative_url }}">View all →</a></div>
+{% for entry in site.projects %}{% include project.html %}{% endfor %}</section>
+</div>

@@ -1,0 +1,9 @@
+---
+layout: default
+---
+<article class="prose">
+{% if page.collection %}<a class="eyebrow" href="{{ '/' | append: page.section | append: '/' | relative_url }}">← {{ page.section }}</a>{% endif %}
+<h1>{{ page.title | escape }}</h1>
+{% if page.date and page.section != 'projects' %}<time>{{ page.date | date: "%B %-d, %Y" }}</time>{% endif %}
+{{ content }}
+</article>
